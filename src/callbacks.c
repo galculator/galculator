@@ -262,7 +262,7 @@ void
 on_gfunc_button_clicked                (GtkToggleButton       *button,
                                         gpointer         user_data)
 {
-    void    (*func)();
+    void    (*func)(GtkToggleButton *);
     char     *display_string;
 
     if (gtk_toggle_button_get_active(button) == FALSE) return;
