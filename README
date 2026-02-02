@@ -147,6 +147,53 @@ separator: it must not be a number in the configured number base and for
 a decimal number base neither decimal point nor "e" (exponent identifier
 string) nor "-" (minus).
 
+Development with Podman
+=======================
+
+You can use Podman to build and run galculator in a containerized environment.
+This ensures you have all necessary dependencies without modifying your host system.
+
+1. Build the builder image:
+
+   podman build -t galculator-builder .
+
+2. Build the project:
+
+   podman run --rm -v ".:/app" galculator-builder /bin/bash -c "
+       if [ -f Makefile ]; then make distclean; fi &&
+       aclocal && libtoolize --force --copy && intltoolize --force --copy --automake &&
+       autoheader && automake --add-missing --gnu --copy && autoconf &&
+       mkdir -p build && cd build &&
+       ../configure && make
+   "
+
+3. Run galculator:
+
+   For Wayland:
+
+   podman run --rm \
+       -v ".:/app" \
+       -v "$HOME/.config/galculator:/root/.config/galculator" \
+       -v "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY:/tmp/$WAYLAND_DISPLAY" \
+       -e WAYLAND_DISPLAY=$WAYLAND_DISPLAY \
+       -e XDG_RUNTIME_DIR=/tmp \
+       -e GDK_BACKEND=wayland \
+       galculator-builder \
+       /bin/bash -c "cd build && make install > /dev/null && galculator"
+
+   For X11:
+
+   podman run --rm \
+       -v ".:/app" \
+       -v "$HOME/.config/galculator:/root/.config/galculator" \
+       -v /tmp/.X11-unix:/tmp/.X11-unix \
+       -e DISPLAY=$DISPLAY \
+       galculator-builder \
+       /bin/bash -c "cd build && make install > /dev/null && galculator"
+
+   Note for X11: You might need to allow local connections to the X server.
+   Running `xhost +local:` on the host machine is a common way to allow this.
+
 Shortcuts
 =========
 
