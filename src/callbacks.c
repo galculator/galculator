@@ -142,6 +142,8 @@ on_operation_button_clicked(GtkToggleButton *button, gpointer user_data)
 				ui_formula_entry_insert("<<");
 			else if (current_token.operation == '>')
 				ui_formula_entry_insert(">>");
+			else if (current_token.operation == 'm')
+				ui_formula_entry_insert("mod");
 			else {
 				char text[2];
 				text[0] = current_token.operation;
