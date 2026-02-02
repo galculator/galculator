@@ -1,0 +1,71 @@
+# --- Build Directory ---
+build/
+
+# --- Autotools / Infrastructure ---
+Makefile
+Makefile.in
+aclocal.m4
+autom4te.cache/
+compile
+config.guess
+config.h
+config.log
+config.status
+config.sub
+configure
+configure~
+depcomp
+install-sh
+libtool
+ltmain.sh
+missing
+stamp-h1
+ylwrap
+m4/
+config.h.in~
+
+# --- Internationalization (gettext / intltool) ---
+intltool-extract.in
+intltool-merge.in
+intltool-update.in
+po/Makefile
+po/Makefile.in
+po/POTFILES
+po/stamp-it
+po/.intltool-merge-cache
+po/.intltool-merge-cache.lock
+po/*.gmo
+po/*.mo
+po/galculator.pot
+
+# --- Generated Files from .in templates ---
+galculator.appdata.xml
+galculator.desktop
+galculator.spec
+ui/about.ui
+
+# --- Compilation Artifacts ---
+*.o
+*.lo
+*.la
+.deps/
+.libs/
+src/flex_parser.c
+src/galculator
+tests/test_parser
+
+# --- Subdirectories Build Artifacts ---
+doc/Makefile
+doc/Makefile.in
+pixmaps/Makefile
+pixmaps/Makefile.in
+src/Makefile
+src/Makefile.in
+ui/Makefile
+ui/Makefile.in
+
+# --- IDEs and Editors ---
+.idea/
+.vscode/
+*~
+*.swp
