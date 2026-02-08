@@ -180,8 +180,14 @@ typedef struct {
 typedef struct {
 	char		*button_name;
 	char 		*display_string;
-	void		(*func)();
+	void		(*func)(GtkToggleButton *button);
 } s_gfunc_map;
+
+typedef struct {
+	char		*button_name;
+	char 		*display_string;
+	void		(*func)();
+} s_disp_func_map;
 
 typedef struct {
 	char		*button_name;

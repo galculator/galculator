@@ -244,7 +244,7 @@ static void set_disp_ctrl_object_data ()
 {
 	int	counter=0;
 	
-	s_gfunc_map map[] = {\
+	s_disp_func_map map[] = {\
 		{"button_clr", NULL, clear},\
 		{"button_backspace", NULL, backspace},\
 		{"button_allclr", NULL, all_clear},\
@@ -433,14 +433,14 @@ void ui_main_window_buttons_create (int mode)
 		button_box_xml = gtk_builder_file_open (BASIC_GLADE_FILE, TRUE);
         box = GTK_WIDGET(gtk_builder_get_object (view_xml, "classic_view_vbox"));
 		ui_pack_from_xml (box, 2, button_box_xml, "button_box", TRUE, TRUE);
-		set_basic_object_data (button_box_xml);
+		set_basic_object_data ();
 		break;
 	case SCIENTIFIC_MODE:
 		if (button_box_xml) g_object_unref (G_OBJECT(button_box_xml));
 		button_box_xml = gtk_builder_file_open (SCIENTIFIC_GLADE_FILE, TRUE);
         box = GTK_WIDGET(gtk_builder_get_object (view_xml, "classic_view_vbox"));
 		ui_pack_from_xml (box, 2, button_box_xml, "button_box", TRUE, TRUE);
-		set_scientific_object_data (button_box_xml);
+		set_scientific_object_data ();
 		break;
 	case PAPER_MODE:
 		return;
