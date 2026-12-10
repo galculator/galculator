@@ -281,8 +281,22 @@ static G_REAL compute_expression (G_REAL left_hand,
 		/* truncate result to have integers as result only */
 		result = g_trunc(result);
 		break;
-    case 'm':
-        result = G_FMOD (left_hand, right_hand);
+	case 'm':
+		/* C's fmod returns the remainder with the sign of the dividend,
+		 * e.g. -17 mod 5 would give -2. The true mathematical modulus
+		 * is defined as left - right*floor(left/right), yielding a
+		 * result in [0, right) for a positive divisor (or (right, 0]
+		 * for a negative one). Hence, correct the sign of the fmod
+		 * result accordingly. See GitHub issue #77.
+		 */
+		result = G_FMOD (left_hand, right_hand);
+		if (result != 0.) {
+			if ((result < 0.) != (right_hand < 0.))
+				result = result + right_hand;
+		} else {
+			/* normalize a -0 result (fmod gives one for e.g. -15 mod 5) */
+			result = 0.;
+		}
 		break;
 	case '&':
 		result = and(left_hand, right_hand);
